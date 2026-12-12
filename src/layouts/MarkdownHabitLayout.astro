@@ -1,5 +1,5 @@
 ---
-// MarkdownHabitLayout.astro
+// MarkdownHabitLayout.astro — a single habit, set as a numbered article of the standard.
 import ManualLayout from './ManualLayout.astro';
 
 interface Props {
@@ -17,8 +17,12 @@ interface Props {
 
 const { frontmatter, headings } = Astro.props;
 
-// Filter out h1 from headings if it was included
-const tocHeadings = headings.filter(h => h.depth === 2 || h.depth === 3);
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+const match = frontmatter.title.match(/Habit\s+(\d+)/i);
+const habitNumber = match ? Number(match[1]) : undefined;
+const roman = habitNumber ? ROMAN[habitNumber] : undefined;
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 const prevPage = frontmatter.prev_href ? {
   label: frontmatter.prev_label || 'Previous',
@@ -33,7 +37,7 @@ const nextPage = frontmatter.next_href ? {
 const breadcrumbs = [
   { label: 'Home', href: '/' },
   { label: 'Habits', href: '/habits/' },
-  { label: frontmatter.title.replace('Habit ', '').split(':')[0] || 'Detail' },
+  { label: roman ? `Habit ${roman}` : frontmatter.title },
 ];
 ---
 
@@ -45,63 +49,64 @@ const breadcrumbs = [
   nextPage={nextPage}
   breadcrumbs={breadcrumbs}
 >
+  {roman && (
+    <div class="habit-plate" aria-hidden="true">
+      <span class="plate-numeral">{roman}</span>
+      <span class="plate-of">Habit {roman} of VII</span>
+    </div>
+  )}
   <div class="habit-markdown-content">
     <slot />
   </div>
 </ManualLayout>
 
-<style is:global>
-  .habit-markdown-content h1 {
-    font-size: clamp(2rem, 3.5vw, 2.6rem);
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .habit-markdown-content h2 {
-    font-size: 1.4rem;
-    margin-top: 2.25rem;
+<style>
+  .habit-plate {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
     margin-bottom: 0.75rem;
-    color: var(--text-primary);
-    position: relative;
-    padding-top: 0.5rem;
   }
 
-  /* Style the One-sentence definition as an executive callout */
-  .habit-markdown-content h2:first-of-type + p {
-    font-size: 1.2rem;
+  .plate-numeral {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
     font-weight: 500;
-    line-height: 1.6;
-    color: var(--text-primary);
-    background: var(--bg-subtle);
-    border-left: 4px solid var(--accent-gold);
-    padding: 1.25rem 1.5rem;
-    border-radius: 0 8px 8px 0;
-    margin: 1rem 0 2rem;
+    color: var(--seal);
+    letter-spacing: 0.04em;
   }
 
-  /* Style Governance implications section */
-  .habit-markdown-content h2#governance-implications + p,
-  .habit-markdown-content h2#governance-implications ~ p {
-    color: var(--text-secondary);
+  .plate-of {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
   }
+</style>
 
-  .habit-markdown-content ul {
-    margin-bottom: 1.5rem;
-  }
-
-  .habit-markdown-content li {
-    margin-bottom: 0.4rem;
-    color: var(--text-secondary);
+<style is:global>
+  /* The one-sentence definition: set as the statement of the clause. */
+  .habit-markdown-content h2:first-of-type + p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.3rem, 2.4vw, 1.55rem);
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink);
+    padding: 0.25rem 0 0.25rem 1.5rem;
+    border-left: 1px solid var(--ink);
+    margin: 1.25rem 0 2.5rem;
   }
 
   .habit-markdown-content strong {
-    color: var(--text-primary);
+    color: var(--ink);
   }
 
-  .habit-markdown-content hr {
-    border: 0;
-    border-top: 1px solid var(--border-subtle);
-    margin: 2.5rem 0;
+  .habit-markdown-content > p:last-child a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
   }
 </style>

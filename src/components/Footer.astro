@@ -1,5 +1,6 @@
 ---
-// Footer.astro
+// Footer.astro — the colophon.
+import Emblem from './Emblem.astro';
 ---
 
 <footer class="site-footer">
@@ -7,7 +8,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <div class="brand-line">
-          <img src="/assets/images/logo.svg" alt="Agentic Systems Habits" width="24" height="24" />
+          <Emblem size={26} />
           <span class="brand-name">Agentic Systems Habits</span>
         </div>
         <p class="brand-tagline">
@@ -44,20 +45,18 @@
 
     <div class="footer-bottom">
       <p class="copyright-text">
-        Created & Curated by <a href="https://inbarrose.com" target="_blank" rel="noopener" class="author-link">Inbar Rose</a>. Released under the MIT License.
+        Created &amp; curated by <a href="https://inbarrose.com" target="_blank" rel="noopener" class="author-link">Inbar Rose</a>. Released under the MIT License.
       </p>
-      <div class="status-pill-wrap">
-        <span class="pill pill-gold">Canonical Architecture Framework</span>
-      </div>
+      <span class="kicker">Canonical Architecture Framework</span>
     </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--border-subtle);
-    background: var(--bg-subtle);
-    padding: 3rem 1.25rem 2rem;
+    border-top: 3px double var(--rule-strong);
+    background: var(--paper);
+    padding: 3.5rem 1.5rem 2rem;
     margin-top: auto;
   }
 
@@ -66,7 +65,7 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
+    gap: 3rem;
   }
 
   .footer-top {
@@ -77,59 +76,67 @@
   }
 
   .footer-brand {
-    max-width: 360px;
+    max-width: 340px;
   }
 
   .brand-line {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
+    gap: 0.7rem;
+    margin-bottom: 1rem;
   }
 
   .brand-name {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text-primary);
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--ink);
   }
 
   .brand-tagline {
-    font-size: 0.88rem;
-    color: var(--text-muted);
-    line-height: 1.6;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-2);
+    line-height: 1.55;
     margin: 0;
   }
 
   .footer-links-group {
     display: flex;
-    gap: 3rem;
+    gap: 4rem;
     flex-wrap: wrap;
   }
 
   .link-col {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.55rem;
+    min-width: 140px;
   }
 
   .col-title {
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    margin-bottom: 0.25rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.2rem;
+    border-bottom: 1px solid var(--rule);
   }
 
   .link-col a {
     font-size: 0.88rem;
-    color: var(--text-secondary);
+    color: var(--ink-2);
     text-decoration: none;
-    transition: color 0.15s ease;
   }
 
   .link-col a:hover {
-    color: var(--accent-blue);
+    color: var(--seal);
     text-decoration: underline;
   }
 
@@ -138,36 +145,25 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border-subtle);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
     flex-wrap: wrap;
   }
 
   .copyright-text {
-    font-size: 0.85rem;
-    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
     margin: 0;
   }
 
   .author-link {
-    font-weight: 600;
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-
-  .author-link:hover {
-    color: var(--accent-blue);
-    text-decoration: underline;
+    color: var(--ink);
   }
 
   @media (max-width: 640px) {
-    .footer-top {
-      flex-direction: column;
-      gap: 2rem;
-    }
-
-    .footer-links-group {
-      gap: 2rem;
-    }
+    .footer-top { flex-direction: column; gap: 2.5rem; }
+    .footer-links-group { gap: 2rem; }
   }
 </style>

@@ -5,7 +5,7 @@ import ManualLayout from '../../layouts/ManualLayout.astro';
 const habitsList = [
   {
     num: '1',
-    numPill: '01',
+    numPill: 'I',
     title: 'Clearly Bounded Role',
     href: '/habits/habit-1/',
     def: 'Effective agents serve a narrowly defined function within a larger system.',
@@ -13,7 +13,7 @@ const habitsList = [
   },
   {
     num: '2',
-    numPill: '02',
+    numPill: 'II',
     title: 'Embedded in Workflows',
     href: '/habits/habit-2/',
     def: 'Agents create the most value when they operate inside existing workflows rather than above or outside them.',
@@ -21,7 +21,7 @@ const habitsList = [
   },
   {
     num: '3',
-    numPill: '03',
+    numPill: 'III',
     title: 'Explicit Constraints',
     href: '/habits/habit-3/',
     def: 'Effective agents operate under clearly defined permissions, limitations, and escalation paths.',
@@ -29,7 +29,7 @@ const habitsList = [
   },
   {
     num: '4',
-    numPill: '04',
+    numPill: 'IV',
     title: 'Defers Irreversibility',
     href: '/habits/habit-4/',
     def: 'Agents can propose, recommend, summarize, and explain.',
@@ -37,7 +37,7 @@ const habitsList = [
   },
   {
     num: '5',
-    numPill: '05',
+    numPill: 'V',
     title: 'Optimizes for System Outcomes',
     href: '/habits/habit-5/',
     def: 'Effective agents are evaluated on system-level impact, not local intelligence.',
@@ -45,7 +45,7 @@ const habitsList = [
   },
   {
     num: '6',
-    numPill: '06',
+    numPill: 'VI',
     title: 'Progress Through Structure',
     href: '/habits/habit-6/',
     def: 'As agentic systems mature, structure increases rather than decreases.',
@@ -53,7 +53,7 @@ const habitsList = [
   },
   {
     num: '7',
-    numPill: '07',
+    numPill: 'VII',
     title: 'Visible Accountability',
     href: '/habits/habit-7/',
     def: 'Well-designed agentic systems make ownership clearer, not fuzzier.',
@@ -63,13 +63,13 @@ const habitsList = [
 
 const headings = [
   { depth: 2, slug: 'the-seven-habits', text: 'The Seven Habits' },
-  { depth: 2, slug: 'habit-1', text: '1. Clearly Bounded Role' },
-  { depth: 2, slug: 'habit-2', text: '2. Embedded in Workflows' },
-  { depth: 2, slug: 'habit-3', text: '3. Explicit Constraints' },
-  { depth: 2, slug: 'habit-4', text: '4. Defers Irreversibility' },
-  { depth: 2, slug: 'habit-5', text: '5. Optimizes for System Outcomes' },
-  { depth: 2, slug: 'habit-6', text: '6. Progress Through Structure' },
-  { depth: 2, slug: 'habit-7', text: '7. Visible Accountability' },
+  { depth: 2, slug: 'habit-1', text: 'I. Clearly Bounded Role' },
+  { depth: 2, slug: 'habit-2', text: 'II. Embedded in Workflows' },
+  { depth: 2, slug: 'habit-3', text: 'III. Explicit Constraints' },
+  { depth: 2, slug: 'habit-4', text: 'IV. Defers Irreversibility' },
+  { depth: 2, slug: 'habit-5', text: 'V. Optimizes for System Outcomes' },
+  { depth: 2, slug: 'habit-6', text: 'VI. Progress Through Structure' },
+  { depth: 2, slug: 'habit-7', text: 'VII. Visible Accountability' },
   { depth: 2, slug: 'conclusion', text: 'Conclusion' },
 ];
 ---
@@ -78,6 +78,7 @@ const headings = [
   title="The Seven Habits of Effective Agentic Systems"
   description="The canonical seven habits observed in agentic systems that reliably create value in real production environments."
   headings={headings}
+  numbered={false}
   prevPage={{ label: 'Framework Overview', href: '/' }}
   nextPage={{ label: 'Habit 1: Bounded Role', href: '/habits/habit-1/' }}
   breadcrumbs={[
@@ -92,11 +93,11 @@ const headings = [
       The habits described here are recurring design patterns observed in agentic systems that succeed in real production environments.
     </p>
 
-    <div class="not-list">
-      <span class="not-item">✕ Not steps</span>
-      <span class="not-item">✕ Not a framework</span>
-      <span class="not-item">✕ Not prescriptive rules</span>
-    </div>
+    <ul class="not-list">
+      <li>Not steps</li>
+      <li>Not a framework</li>
+      <li>Not prescriptive rules</li>
+    </ul>
 
     <p>
       They are structural properties that tend to emerge when agentic systems are designed with intent, governance, and system-level thinking.
@@ -111,23 +112,24 @@ const headings = [
   </div>
 
   <!-- Visual Pipeline Banner -->
-  <div class="pipeline-banner">
+  <aside class="pipeline-banner">
+    <a href="/architecture/" class="banner-preview" aria-label="Explore the interactive architecture tour">
+      <img src="/assets/images/infographic.7.agent.habits.webp" alt="Factory Pipeline" width="300" height="160" />
+    </a>
     <div class="banner-info">
+      <span class="kicker">See also</span>
       <h3>Visual Factory Architecture</h3>
       <p>Explore the physical isometric factory schematic connecting all seven habits.</p>
-      <a href="/architecture/" class="btn btn-secondary">Explore Interactive Tour ➔</a>
+      <a href="/architecture/" class="btn btn-secondary">Explore Interactive Tour →</a>
     </div>
-    <div class="banner-preview">
-      <img src="/assets/images/infographic.7.agent.habits.webp" alt="Factory Pipeline" width="300" height="160" />
-    </div>
-  </div>
+  </aside>
 
   <section id="the-seven-habits" class="habits-detail-section">
     {habitsList.map((habit) => (
       <div class="habit-summary-card" id={`habit-${habit.num}`}>
         <div class="card-top">
           <span class="habit-num-tag">{habit.numPill}</span>
-          <h2 class="habit-heading">{habit.num}. {habit.title}</h2>
+          <h2 class="habit-heading">{habit.title}</h2>
         </div>
 
         <p class="habit-definition">{habit.def}</p>
@@ -135,7 +137,7 @@ const headings = [
 
         <div class="card-action">
           <a href={habit.href} class="btn-link">
-            Explore {habit.title} Deep-Dive →
+            Read Habit {habit.numPill} in full →
           </a>
         </div>
       </div>
@@ -155,149 +157,125 @@ const headings = [
 </ManualLayout>
 
 <style>
-  .habits-header {
-    margin-bottom: 2.5rem;
-  }
-
-  .lead-text {
-    font-size: 1.15rem;
-    line-height: 1.7;
-    color: var(--text-secondary);
-    margin-top: 0.5rem;
-  }
-
   .not-list {
+    list-style: none;
     display: flex;
-    gap: 1rem;
-    margin: 1rem 0 1.5rem;
     flex-wrap: wrap;
+    gap: 0;
+    padding: 0;
+    margin: 1.25rem 0 1.5rem;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
   }
 
-  .not-item {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    background: var(--bg-subtle);
-    padding: 0.25rem 0.65rem;
-    border-radius: 6px;
-    border: 1px solid var(--border-subtle);
+  .not-list li {
+    font-family: var(--font-mono) !important;
+    font-size: 0.72rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+    padding: 0.6rem 1.25rem 0.6rem 0;
+    margin: 0 1.25rem 0 0 !important;
+    border-right: 1px solid var(--rule);
+  }
+
+  .not-list li:last-child { border-right: 0; }
+
+  .not-list li::before {
+    content: '\2212\2002';
+    color: var(--seal);
   }
 
   .pipeline-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.5rem;
-    border-radius: 12px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    margin: 2.5rem 0;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
     gap: 1.5rem;
+    align-items: start;
+    padding: 1.25rem 0;
+    margin: 2.5rem 0 1rem;
+    border-top: 2px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
   }
 
-  .banner-info h3 {
-    margin: 0 0 0.5rem;
+  .banner-preview {
+    display: block;
+    border: 1px solid var(--rule);
+    padding: 0.3rem;
   }
+
+  .banner-preview img { width: 100%; height: auto; }
+
+  .banner-info h3 { margin: 0.35rem 0 0.4rem; }
 
   .banner-info p {
+    font-size: 0.98rem !important;
     margin-bottom: 1rem;
-    font-size: 0.92rem;
-  }
-
-  .banner-preview img {
-    border-radius: 8px;
-    border: 1px solid var(--border-subtle);
   }
 
   .habits-detail-section {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    margin-top: 2rem;
+    margin-top: 1rem;
+    border-top: 2px solid var(--rule-strong);
   }
 
   .habit-summary-card {
-    padding: 2rem;
-    border-radius: 12px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    transition: border-color 0.15s ease;
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    column-gap: 0.5rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--rule);
   }
 
-  .habit-summary-card:hover {
-    border-color: var(--border-strong);
-  }
-
-  .card-top {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-  }
+  .card-top { display: contents; }
 
   .habit-num-tag {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--accent-gold);
-    background: var(--accent-gold-bg);
-    padding: 0.25rem 0.55rem;
-    border-radius: 6px;
+    grid-row: 1 / span 4;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--seal);
+    line-height: 1.3;
   }
 
   .habit-heading {
-    margin: 0 !important;
-    font-size: 1.35rem;
+    margin: 0 0 0.75rem !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: 1.5rem;
+    font-weight: 500;
   }
 
   .habit-definition {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 0.75rem;
+    font-style: italic;
+    font-size: 1.15rem !important;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
   }
 
   .habit-description {
-    color: var(--text-secondary);
-    line-height: 1.65;
-    margin-bottom: 1.25rem;
-  }
-
-  .card-action {
-    display: flex;
-    align-items: center;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-subtle);
+    color: var(--ink-2);
+    margin-bottom: 0.9rem;
   }
 
   .btn-link {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--accent-blue);
-    text-decoration: none;
-  }
-
-  .btn-link:hover {
-    text-decoration: underline;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
   }
 
   .conclusion-section {
-    margin-top: 4rem;
-    padding-top: 2.5rem;
-    border-top: 1px solid var(--border-subtle);
+    margin-top: 3rem;
   }
 
   .next-actions {
     display: flex;
-    gap: 1rem;
+    gap: 0.75rem;
     flex-wrap: wrap;
     margin-top: 1.5rem;
   }
 
   @media (max-width: 640px) {
-    .pipeline-banner {
-      flex-direction: column;
-      align-items: flex-start;
-    }
+    .pipeline-banner { grid-template-columns: 1fr; }
+    .habit-summary-card { grid-template-columns: 2.5rem minmax(0, 1fr); }
   }
 </style>

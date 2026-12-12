@@ -135,151 +135,127 @@ const svgUrl = `https://agent-habits.github.io/assets/badges/practices-agent-hab
 </ManualLayout>
 
 <style>
-  .page-header {
-    margin-bottom: 2.5rem;
-  }
-
-  .lead-text {
-    font-size: 1.15rem;
-    line-height: 1.7;
-    color: var(--text-secondary);
-    margin-top: 0.5rem;
-  }
-
-  .badge-embed-section {
-    margin-bottom: 3.5rem;
-  }
+  .badge-embed-section { margin-bottom: 3rem; }
 
   .embed-card {
-    border: 1px solid var(--border-subtle);
-    border-radius: 12px;
-    background: var(--bg-surface);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
+    border-top: 2px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
   }
 
   .preview-strip {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--rule);
   }
 
   .preview-cell {
-    padding: 2rem;
+    padding: 2rem 1.25rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: 1rem;
   }
 
   .light-cell {
-    background: #ffffff;
-    color: #0f172a;
-    border-right: 1px solid var(--border-subtle);
+    background: #fcfcfa;
+    color: #6b6b66;
+    border-right: 1px solid var(--rule);
   }
 
   .dark-cell {
-    background: #090d16;
-    color: #f8fafc;
+    background: #111111;
+    color: #8c8b84;
   }
 
   .cell-label {
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    opacity: 0.7;
+    letter-spacing: 0.12em;
   }
 
-  .snippet-controls {
-    padding: 1.5rem;
-    background: var(--bg-subtle);
-  }
+  .snippet-controls { padding: 1.25rem 0; }
 
   .format-tabs {
     display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    gap: 1.5rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--rule);
   }
 
   .tab-btn {
-    font-size: 0.82rem;
-    font-weight: 600;
-    padding: 0.35rem 0.75rem;
-    border-radius: 6px;
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-surface);
-    color: var(--text-secondary);
-    transition: all 0.15s ease;
-  }
-
-  .tab-btn.active {
-    background: var(--accent-blue);
-    border-color: var(--accent-blue);
-    color: #ffffff;
-  }
-
-  .snippet-display {
     position: relative;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-surface);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 0.5rem 0;
+    color: var(--ink-3);
   }
+
+  .tab-btn:hover { color: var(--ink); }
+
+  .tab-btn.active { color: var(--ink); }
+
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--seal);
+  }
+
+  .snippet-display { position: relative; }
 
   .snippet-display pre {
     margin: 0;
-    padding: 1rem 8rem 1rem 1.25rem;
-    font-size: 0.82rem;
-    white-space: pre-wrap;
-    word-break: break-all;
+    padding: 1rem 9rem 1rem 1.25rem;
+    font-size: 0.8rem;
+    white-space: pre;
+    overflow-x: auto;
   }
 
   .copy-snippet-btn {
     position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 0.82rem;
-    padding: 0.35rem 0.75rem;
+    right: 0.75rem;
+    top: 0.75rem;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.75rem;
+    background: var(--paper);
   }
 
   .use-cases-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
     margin-top: 1.5rem;
+    border-top: 2px solid var(--rule-strong);
   }
 
   .use-case-card {
-    padding: 1.5rem;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
+    padding: 1.25rem 1.25rem 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
   }
 
-  .use-case-card h3 {
-    margin: 0 0 0.5rem;
-    font-size: 1.1rem;
+  .use-case-card:nth-child(even) {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--rule);
   }
+
+  .use-case-card h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
 
   .use-case-card p {
     margin: 0;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
+    font-size: 0.98rem !important;
+    color: var(--ink-2);
   }
 
   @media (max-width: 640px) {
     .preview-strip,
-    .use-cases-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .light-cell {
-      border-right: none;
-      border-bottom: 1px solid var(--border-subtle);
-    }
+    .use-cases-grid { grid-template-columns: 1fr; }
+    .light-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+    .use-case-card:nth-child(even) { padding-left: 0; border-left: 0; }
   }
 </style>
 

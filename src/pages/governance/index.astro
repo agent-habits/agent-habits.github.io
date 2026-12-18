@@ -9,6 +9,7 @@ const headings = [
   { depth: 2, slug: 'escalation-and-deferral', text: 'Escalation and Deferral' },
   { depth: 2, slug: 'accountability-and-auditability', text: 'Accountability and Auditability' },
   { depth: 2, slug: 'practical-design-questions', text: 'Practical Design Questions' },
+  { depth: 2, slug: 'applying-governance-tooling', text: 'Applying Governance in Practice' },
 ];
 ---
 
@@ -162,6 +163,27 @@ const headings = [
       <div class="question-card">
         <span class="q-num">4</span>
         <p>When impact is high, does the agent have a designed path to step back and defer?</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="applying-governance-tooling">
+    <h2>Applying Governance in Practice</h2>
+    <p>
+      To turn these architectural principles into repeatable engineering checks across repositories, pull requests, and local agent workflows, see our companion ecosystem extension:
+    </p>
+    <div class="callout callout-blue">
+      <div class="callout-title">Agentic Scorecard (@agent-habits/agentic-scorecard)</div>
+      <p>
+        <strong>Agentic Scorecard</strong> operationalizes bounded roles, explicit constraints, deferral gates, and visible accountability into a zero-dependency repository governance engine—mapping all Seven Habits directly alongside architecture, reliability, security, and testing criteria while separating static repo checks from external operational telemetry.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem;">
+        <a href="https://github.com/agent-habits/agentic-scorecard" target="_blank" rel="noopener" class="btn btn-primary">
+          Agentic Scorecard on GitHub ↗
+        </a>
+        <a href="https://agent-habits.github.io/agentic-scorecard/" target="_blank" rel="noopener" class="btn">
+          Reference Docs &amp; Habit Review ↗
+        </a>
       </div>
     </div>
   </section>

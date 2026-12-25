@@ -1,14 +1,7 @@
 ---
 // Header.astro — the masthead.
 import Emblem from './Emblem.astro';
-
-const navItems = [
-  { label: 'Habits', href: '/habits/' },
-  { label: 'Architecture', href: '/architecture/' },
-  { label: 'Governance', href: '/governance/' },
-  { label: 'Badge', href: '/badge/' },
-  { label: 'Resources', href: '/resources/' },
-];
+import { TOP_NAV as navItems } from '../data/navigation';
 
 const currentPath = Astro.url.pathname;
 ---
@@ -125,7 +118,7 @@ const currentPath = Astro.url.pathname;
   .desktop-nav {
     display: flex;
     align-items: stretch;
-    gap: 1.75rem;
+    gap: 1.4rem;
     height: 100%;
   }
 

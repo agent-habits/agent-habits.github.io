@@ -1,0 +1,144 @@
+{
+  "extends": "comprehensive",
+  "projectName": "agent-habits.github.io",
+  "minimumPassScore": 6.5,
+  "blockOnRegression": true,
+  "sourceDirs": [
+    "src",
+    "tests"
+  ],
+  "excludePaths": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.astro/**",
+    "**/.repo-scoring/**",
+    "**/*.min.js"
+  ],
+  "standards": {
+    "idealFileLines": 450,
+    "hardCeilingLines": 900,
+    "maxSourceFileBytes": 262144
+  },
+  "moduleScopes": [
+    {
+      "id": "src",
+      "path": "src",
+      "maxFileLines": 900,
+      "customInstructions": "Keep Astro components, layouts, data modules, and pages cohesive and backed by tests/verify-site.mjs."
+    },
+    {
+      "id": "tests",
+      "path": "tests",
+      "maxFileLines": 450,
+      "customInstructions": "Zero-dependency Node.js test runner validating canonical habit contracts and built dist/ integrity."
+    }
+  ],
+  "components": [
+    {
+      "id": ".github",
+      "path": ".github",
+      "maturity": "production",
+      "tags": [
+        "infra-ci"
+      ],
+      "scoreIndependently": true,
+      "allowScoreDip": false
+    },
+    {
+      "id": "public",
+      "path": "public",
+      "maturity": "production",
+      "tags": [
+        "ui-web",
+        "static-assets"
+      ],
+      "scoreIndependently": true,
+      "allowScoreDip": false
+    },
+    {
+      "id": "src",
+      "path": "src",
+      "maturity": "production",
+      "tags": [
+        "core-engine",
+        "ui-web"
+      ],
+      "scoreIndependently": true,
+      "allowScoreDip": false
+    },
+    {
+      "id": "src-components",
+      "path": "src/components",
+      "maturity": "production",
+      "tags": [
+        "ui-web"
+      ],
+      "scoreIndependently": true,
+      "allowScoreDip": false
+    },
+    {
+      "id": "src-data",
+      "path": "src/data",
+      "maturity": "production",
+      "tags": [
+        "core-engine"
+      ],
+      "scoreIndependently": true,
+      "allowScoreDip": false
+    },
+    {
+      "id": "src-layouts",
+      "path": "src/layouts",
+      "maturity": "production",
+      "tags": [
+        "ui-web"
+      ],
+      "scoreIndependently": true,
+      "allowScoreDip": false
+    },
+    {
+      "id": "src-pages",
+      "path": "src/pages",
+      "maturity": "production",
+      "tags": [
+        "ui-web"
+      ],
+      "scoreIndependently": true,
+      "allowScoreDip": false
+    },
+    {
+      "id": "src-styles",
+      "path": "src/styles",
+      "maturity": "production",
+      "tags": [
+        "ui-web"
+      ],
+      "scoreIndependently": true,
+      "allowScoreDip": false
+    },
+    {
+      "id": "tests",
+      "path": "tests",
+      "maturity": "production",
+      "tags": [
+        "tests"
+      ],
+      "scoreIndependently": true,
+      "allowScoreDip": false
+    },
+    {
+      "id": "tools",
+      "path": "tools",
+      "maturity": "production",
+      "tags": [
+        "docs"
+      ],
+      "scoreIndependently": true,
+      "allowScoreDip": false
+    }
+  ],
+  "versionMigrations": {
+    "renamedCriteria": {},
+    "deprecatedCriteria": []
+  }
+}

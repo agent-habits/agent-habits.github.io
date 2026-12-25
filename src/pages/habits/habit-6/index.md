@@ -111,5 +111,3 @@ Structure proves it.
 
 The most effective agentic systems do not grow looser as they mature.
 They grow clearer.
-
-**[Habit 5 <-](/habits/habit-5/)** : **[-> Habit 7](/habits/habit-7/)**

@@ -1,0 +1,256 @@
+---
+// src/pages/ecosystem/index.astro — official agent-habits companion ecosystem register
+import ManualLayout from '../../layouts/ManualLayout.astro';
+
+const activeTools = [
+  {
+    id: 'agentic-scorecard',
+    status: 'Official Extension · Active',
+    source: 'github.com/agent-habits/agentic-scorecard',
+    title: 'Agentic Scorecard',
+    summary:
+      'A zero-dependency 4-level governance and posture scoring engine (20 disciplines / 151 criteria across four progressive tiers: lite 9, standard 48, comprehensive 85, and full-catalog 151). Maps all Seven Habits alongside engineering design, testing, reliability, security, and AI governance—separating deterministic internal-repo guardrails from external operational telemetry.',
+    meta: 'Python & Node.js CLIs · PR non-regression gate · Universal .agents/ skill kit · Air-gapped .zip offline bundle',
+    links: [
+      { label: 'GitHub Repository ↗', href: 'https://github.com/agent-habits/agentic-scorecard', external: true },
+      { label: 'Reference Docs & Rubric Explorer ↗', href: 'https://agent-habits.github.io/agentic-scorecard/', external: true },
+    ],
+  },
+  {
+    id: 'self-assessment',
+    status: 'Core 7-Habit Lens · Active',
+    source: 'agent-habits.github.io/self-assessment',
+    title: 'Agent Habits Self-Assessment',
+    summary:
+      'The 7-Habit core of the Agentic Scorecard distilled into a zero-install, self-fillable web form and an agent-readable Markdown evaluation protocol. Designed for architecture reviews, post-incident reflections, and read-only coding-agent self-checks without requiring any CLI setup.',
+    meta: 'Interactive Markdown/PDF export · Agent-readable protocol · Compatible with any repo',
+    links: [
+      { label: 'Open Self-Assessment Form →', href: '/self-assessment/', external: false },
+      { label: 'Download Agent Protocol (.md) ↓', href: '/agent-self-assessment.md', external: false },
+    ],
+  },
+  {
+    id: 'badge',
+    status: 'Repository Signal · Active',
+    source: 'agent-habits.github.io/badge',
+    title: 'Agent Habits Badge',
+    summary:
+      'A lightweight, self-attested SVG badge for READMEs and design manuals signaling that a project intentionally reasons about agent scope, explicit constraints, deferral, and visible accountability.',
+    meta: 'Self-attested · Not a certification · Canonical SVG plate',
+    links: [
+      { label: 'Get the Badge →', href: '/badge/', external: false },
+      { label: 'Usage Guidelines →', href: '/badge/usage/', external: false },
+    ],
+  },
+];
+
+const incubatingTools = [
+  {
+    id: 'agent-guardrails',
+    status: 'Incubating · Upcoming',
+    title: 'Agent Guardrails',
+    summary:
+      'Forthcoming composable policy and boundary enforcement primitives designed to operationalize Habits III and IV (Explicit Constraints and Defers Irreversibility) directly inside runtime agent loops—translating permission boundaries and approval gates from prose into inspectable interface controls.',
+  },
+];
+
+const headings = [
+  { depth: 2, slug: 'active-companion-tools', text: 'Active Companion Tools' },
+  { depth: 2, slug: 'incubating-initiatives', text: 'Incubating & Roadmap' },
+  { depth: 2, slug: 'how-the-ecosystem-connects', text: 'How the Ecosystem Connects' },
+];
+---
+
+<ManualLayout
+  title="Agent Habits Ecosystem"
+  description="Official companion tools, governance engines, and incubating initiatives built around the Seven Habits of Effective Agentic Systems."
+  headings={headings}
+  prevPage={{ label: 'Governance Philosophy', href: '/governance/' }}
+  nextPage={{ label: 'Self-Assessment', href: '/self-assessment/' }}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Ecosystem' },
+  ]}
+>
+  <div class="page-header">
+    <span class="pill pill-gold">Official Ecosystem</span>
+    <h1>Agent Habits Ecosystem</h1>
+    <p class="lead-text">
+      Companion tools and reference extensions maintained under the <strong>agent-habits</strong> organization to turn the Seven Habits from design principles into repeatable engineering practice.
+    </p>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">Principles Before Tooling</div>
+    <p>
+      The Seven Habits standard remains intentionally free of runtime dependencies. Ecosystem tools are optional companions built to support teams that want structured reflection, automated repository checks, or runtime boundary enforcement.
+    </p>
+  </div>
+
+  <section id="active-companion-tools" class="eco-section">
+    <h2>Active Companion Tools</h2>
+    <p>
+      Available today for engineering teams, architecture reviewers, and repository maintainers:
+    </p>
+
+    <div class="eco-list">
+      {activeTools.map((tool) => (
+        <article class="eco-entry" id={tool.id}>
+          <div class="eco-header">
+            <span class="eco-status">{tool.status}</span>
+            <span class="eco-source">{tool.source}</span>
+          </div>
+          <h3 class="eco-title">{tool.title}</h3>
+          <p class="eco-summary">{tool.summary}</p>
+          <p class="eco-meta">{tool.meta}</p>
+          <div class="eco-links">
+            {tool.links.map((link) => (
+              <a
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                class="eco-link"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="incubating-initiatives" class="eco-section">
+    <h2>Incubating &amp; Roadmap</h2>
+    <p>
+      Planned internal ecosystem projects currently in exploration. This register will expand as reference implementations stabilize.
+    </p>
+
+    <div class="eco-list">
+      {incubatingTools.map((item) => (
+        <article class="eco-entry eco-incubating" id={item.id}>
+          <div class="eco-header">
+            <span class="eco-status muted">{item.status}</span>
+          </div>
+          <h3 class="eco-title">{item.title}</h3>
+          <p class="eco-summary">{item.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="how-the-ecosystem-connects" class="eco-section">
+    <h2>How the Ecosystem Connects</h2>
+    <p>
+      Each layer answers a distinct engineering need—from shared vocabulary to automated CI enforcement:
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Engineering Need</th>
+            <th>Recommended Companion</th>
+            <th>Scope &amp; Cadence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Shared vocabulary &amp; design review</td>
+            <td><a href="/habits/">The Seven Habits</a></td>
+            <td>RFCs, architecture discussions, onboarding</td>
+          </tr>
+          <tr>
+            <td>Quick 7-Habit reflection or coding-agent audit</td>
+            <td><a href="/self-assessment/">Self-Assessment &amp; Agent Protocol</a></td>
+            <td>Zero-install form or read-only repo check against Habits I–VII</td>
+          </tr>
+          <tr>
+            <td>Automated multi-discipline CI/PR scoring</td>
+            <td><a href="https://github.com/agent-habits/agentic-scorecard" target="_blank" rel="noopener">Agentic Scorecard ↗</a></td>
+            <td>Deterministic scoring across 20 disciplines / 151 criteria</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</ManualLayout>
+
+<style>
+  .eco-section {
+    margin-bottom: 3rem;
+  }
+
+  .eco-list {
+    margin-top: 1.5rem;
+    border-top: 2px solid var(--rule-strong);
+  }
+
+  .eco-entry {
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .eco-incubating {
+    padding-left: 1.1rem;
+    border-left: 2px solid var(--rule);
+  }
+
+  .eco-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.45rem;
+  }
+
+  .eco-status {
+    color: var(--seal);
+  }
+
+  .eco-status.muted {
+    color: var(--ink-3);
+  }
+
+  .eco-source {
+    color: var(--ink-3);
+  }
+
+  .eco-title {
+    margin: 0 0 0.65rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+  }
+
+  .eco-summary {
+    margin: 0 0 0.7rem;
+    font-size: 1.02rem !important;
+    color: var(--ink-2);
+  }
+
+  .eco-meta {
+    margin: 0 0 0.9rem;
+    font-family: var(--font-mono) !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+  }
+
+  .eco-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+  }
+
+  .eco-link {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+</style>

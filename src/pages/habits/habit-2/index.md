@@ -114,5 +114,3 @@ The value of an agent is not measured by how independently it operates.
 It is measured by how well it fits.
 
 Agents that embed themselves into workflows earn their place quietly, by making existing systems work better rather than trying to replace them.
-
-**[Habit 1 <-](/habits/habit-1/)** : **[-> Habit 3](/habits/habit-3/)**

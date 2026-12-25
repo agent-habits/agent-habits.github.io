@@ -178,6 +178,31 @@ const headings = [
         ))}
       </div>
 
+      <!-- Inline Station Detail Panel (shown on narrow screens instead of floating popover) -->
+      <div id="mobile-station-panel" class="mobile-station-panel" hidden aria-live="polite">
+        <div class="mobile-panel-header">
+          <div class="mobile-panel-meta">
+            <span id="mp-num" class="overlay-num"></span>
+            <span id="mp-visual" class="overlay-visual-tag"></span>
+          </div>
+          <button id="mp-close" class="overlay-close-btn" aria-label="Close station detail">✕</button>
+        </div>
+        <h3 id="mp-title" class="overlay-title"></h3>
+        <div class="overlay-body">
+          <div class="overlay-field">
+            <span class="field-title">Visual Schematic:</span>
+            <p id="mp-desc" class="field-text"></p>
+          </div>
+          <div class="overlay-field">
+            <span class="field-title">System Architecture:</span>
+            <p id="mp-arch" class="field-text"></p>
+          </div>
+        </div>
+        <div class="overlay-footer">
+          <a id="mp-link" href="/habits/" class="overlay-btn-link">Read Habit Definition →</a>
+        </div>
+      </div>
+
       <div class="schematic-footer">
         <div class="instructions">
           <span class="pulse-indicator"></span>
@@ -595,8 +620,30 @@ const headings = [
 
   .metaphor-section { margin-bottom: 2rem; }
 
+  .mobile-station-panel {
+    display: none;
+    padding: 1rem 1.1rem;
+    background: var(--paper-2);
+    border-top: 2px solid var(--seal);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .mobile-panel-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+  }
+
+  .mobile-panel-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
   @media (max-width: 768px) {
-    .hotspot-overlay { width: 260px; padding: 0.9rem; }
+    .hotspot-overlay { display: none !important; }
+    .mobile-station-panel:not([hidden]) { display: block; }
     .hotspot-pin { width: 24px; height: 24px; }
     .pin-badge { font-size: 0.6rem; }
     .schematic-controls { display: none; }
@@ -604,8 +651,36 @@ const headings = [
   }
 </style>
 
-<script is:inline>
+<script is:inline define:vars={{ stationsData: stations }}>
   let activeStation = null;
+
+  const mobilePanel = document.getElementById('mobile-station-panel');
+  const mpNum = document.getElementById('mp-num');
+  const mpVisual = document.getElementById('mp-visual');
+  const mpTitle = document.getElementById('mp-title');
+  const mpDesc = document.getElementById('mp-desc');
+  const mpArch = document.getElementById('mp-arch');
+  const mpLink = document.getElementById('mp-link');
+  const mpClose = document.getElementById('mp-close');
+
+  function updateMobilePanel(stationNum) {
+    if (!mobilePanel) return;
+    const data = stationsData.find((s) => s.num === stationNum);
+    if (!data) {
+      mobilePanel.hidden = true;
+      return;
+    }
+    if (mpNum) mpNum.textContent = `Station ${data.num}`;
+    if (mpVisual) mpVisual.textContent = data.visual;
+    if (mpTitle) mpTitle.textContent = data.habit;
+    if (mpDesc) mpDesc.textContent = data.description;
+    if (mpArch) mpArch.textContent = data.architecture;
+    if (mpLink) {
+      mpLink.setAttribute('href', data.habitHref);
+      mpLink.textContent = `Read Habit ${data.num} Definition →`;
+    }
+    mobilePanel.hidden = false;
+  }
 
   function setStation(stationNum) {
     // If clicking the currently active station, close it
@@ -638,6 +713,8 @@ const headings = [
       const isMatch = card.getAttribute('data-station-card') === stationNum;
       card.classList.toggle('highlighted', isMatch);
     });
+
+    updateMobilePanel(stationNum);
   }
 
   function clearStation() {
@@ -656,7 +733,29 @@ const headings = [
     document.querySelectorAll('[data-station-card]').forEach((c) => {
       c.classList.remove('highlighted');
     });
+    if (mobilePanel) mobilePanel.hidden = true;
   }
+
+  if (mpClose) {
+    mpClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      clearStation();
+    });
+  }
+
+  // Station card clicks sync with schematic
+  document.querySelectorAll('[data-station-card]').forEach((card) => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      const num = card.getAttribute('data-station-card');
+      if (num) {
+        setStation(num);
+        const canvas = document.getElementById('schematic-canvas');
+        if (canvas) canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
 
   // Pin button clicks
   document.querySelectorAll('[data-station-pin]').forEach((pin) => {
@@ -690,7 +789,7 @@ const headings = [
 
   // Clicking outside on the canvas closes active overlay
   document.addEventListener('click', (e) => {
-    const isInsideHotspot = e.target.closest('.hotspot-container') || e.target.closest('.station-tab-btn');
+    const isInsideHotspot = e.target.closest('.hotspot-container') || e.target.closest('.station-tab-btn') || e.target.closest('#mobile-station-panel') || e.target.closest('[data-station-card]');
     if (!isInsideHotspot) {
       clearStation();
     }

@@ -1,23 +1,23 @@
 # Agent Habits Self-Evaluation Template
 
-This template helps teams reason about how the Agentic Systems Habits apply to their project.
+This template is the **7-Habit core of the [Agentic Scorecard](https://github.com/agent-habits/agentic-scorecard)** formatted for manual reflection and design reviews.
 
-It is not an audit.
-It is not a compliance checklist.
+- **Interactive web form:** <https://agent-habits.github.io/self-assessment/>
+- **Agent-readable protocol:** [`tools/agent-self-assessment.md`](agent-self-assessment.md) (also served at <https://agent-habits.github.io/agent-self-assessment.md>)
+- **Automated repository scoring:** `python scorecard.py --target . --disciplines agent-habits` via [Agentic Scorecard](https://github.com/agent-habits/agentic-scorecard)
 
-The goal is to support clarity, discussion, and incremental improvement.
+It is not an audit or a compliance checklist. The goal is clarity, discussion, and incremental improvement.
 
 ## How to use this template
 
 Teams typically use this template:
 
-- During design reviews
+- During design reviews and RFCs
 - After incidents or near-misses
 - When introducing new agent capabilities
-- As preparation for sharing a project publicly
+- When preparing to share a project or adopt the Agent Habits badge
 
-Answers do not need to be exhaustive.
-Concise, honest descriptions are preferred.
+Answers do not need to be exhaustive. Concise, honest descriptions with concrete evidence (file paths, configurations, workflows, or known gaps) are preferred.
 
 ```markdown
 
@@ -28,71 +28,98 @@ Concise, honest descriptions are preferred.
 - Link to repository or documentation:
 - Primary use of agents:
 
+# Habit posture summary
+
+Posture options: `Not Yet Addressed` | `Partial / Informal` | `Explicit & Enforced` | `Not Applicable`
+
+| # | Habit | Posture |
+| :-: | :--- | :--- |
+| I | [Clearly Bounded Role](https://agent-habits.github.io/habits/habit-1/) | |
+| II | [Embedded in Workflows](https://agent-habits.github.io/habits/habit-2/) | |
+| III | [Explicit Constraints](https://agent-habits.github.io/habits/habit-3/) | |
+| IV | [Defers Irreversibility](https://agent-habits.github.io/habits/habit-4/) | |
+| V | [Optimizes for System Outcomes](https://agent-habits.github.io/habits/habit-5/) | |
+| VI | [Progress Through Structure](https://agent-habits.github.io/habits/habit-6/) | |
+| VII | [Visible Accountability](https://agent-habits.github.io/habits/habit-7/) | |
+
 # Habit-by-habit reflection
 
-## Habit 1: Clearly Bounded Role
+## Habit I: Clearly Bounded Role
 
-reference: [Habit 1](https://agent-habits.github.io/habits/habit-1/)
+reference: [Habit I](https://agent-habits.github.io/habits/habit-1/)
 
-How is the agent’s role defined?
-What problem is it responsible for solving?
-What is explicitly out of scope?
+- What narrowly defined responsibility does the agent hold?
+- What decisions or actions are explicitly out of scope?
+- If the agent malfunctions, what is its maximum blast radius?
 
-Notes:
+Posture:
+Notes / Evidence:
 
-## Habit 2: Embedded in Workflows
+## Habit II: Embedded in Workflows
 
-reference: [Habit 2](https://agent-habits.github.io/habits/habit-2/)
+reference: [Habit II](https://agent-habits.github.io/habits/habit-2/)
 
-How is the agent integrated into existing workflows?
-What happens before and after the agent acts?
+- Where in an existing workflow does the agent receive input?
+- What structured output or handoff occurs immediately after it acts?
+- Can downstream humans or automation inspect and reject its output?
 
-Notes:
+Posture:
+Notes / Evidence:
 
-## Habit 3: Explicit Constraints
+## Habit III: Explicit Constraints
 
-reference: [Habit 3](https://agent-habits.github.io/habits/habit-3/)
+reference: [Habit III](https://agent-habits.github.io/habits/habit-3/)
 
-What constraints are enforced by the system?
-Which actions are irreversible or restricted?
+- Which permissions and limits are enforced in infrastructure, not just prompts?
+- Which operations are explicitly forbidden or read-only?
+- How are constraint violations blocked and surfaced?
 
-Notes:
+Posture:
+Notes / Evidence:
 
-## Habit 4: Defers When Impact Is High
+## Habit IV: Defers Irreversibility
 
-reference: [Habit 4](https://agent-habits.github.io/habits/habit-4/)
+reference: [Habit IV](https://agent-habits.github.io/habits/habit-4/)
 
-When does the agent escalate or defer?
-How is uncertainty handled?
+- Which actions are classified as irreversible or high-impact?
+- What conditions trigger a mandatory pause, escalation, or human approval?
+- Is the fallback behavior fail-safe when an approver is unavailable?
 
-Notes:
+Posture:
+Notes / Evidence:
 
-## Habit 5: System-Level Optimization
+## Habit V: Optimizes for System Outcomes
 
-reference: [Habit 5](https://agent-habits.github.io/habits/habit-5/)
+reference: [Habit V](https://agent-habits.github.io/habits/habit-5/)
 
-What system-level outcomes does the agent optimize for?
-How are local vs global tradeoffs managed?
+- Which system-level outcomes measure whether the agent actually helps?
+- How do you detect local efficiency gains that create downstream rework?
+- Are human cognitive load and handoff quality tracked over time?
 
-Notes:
+Posture:
+Notes / Evidence:
 
-## Habit 6: Accountability Is Visible
+## Habit VI: Progress Through Structure
 
-reference: [Habit 6](https://agent-habits.github.io/habits/habit-6/)
+reference: [Habit VI](https://agent-habits.github.io/habits/habit-6/)
 
-Who owns the outcomes of agent actions?
-How are decisions traceable?
+- How are schemas, playbooks, and interfaces tightened as the system matures?
+- Are operational lessons codified into reusable rules or tests rather than tribal knowledge?
+- Has added capability been matched by clearer boundaries?
 
-Notes:
+Posture:
+Notes / Evidence:
 
-## Habit 7: Governed by Design
+## Habit VII: Visible Accountability
 
-reference: [Habit 7](https://agent-habits.github.io/habits/habit-7/)
+reference: [Habit VII](https://agent-habits.github.io/habits/habit-7/)
 
-How are governance principles expressed in architecture?
-Where are permissions, escalation paths, and ownership made explicit?
+- Who retains human accountability for actions taken or proposed by the agent?
+- What logs record why a decision occurred and what data informed it?
+- Can an incident reviewer reconstruct agent decisions after the fact?
 
-Notes:
+Posture:
+Notes / Evidence:
 
 # Summary
 
@@ -106,22 +133,20 @@ Notes:
 
 Teams may choose to share:
 
-- This evaluation publicly
-- A summarized version
-- A link to relevant architecture documentation
+- This evaluation publicly in their repository
+- A summarized version in an RFC or `ARCHITECTURE.md`
+- A link to relevant governance documentation
 
 Sharing is encouraged but not required.
 
 ## Badge
 
-Teams my choose to include a badge on their project.
+Teams may choose to display the Agent Habits badge on their project.
 
-![Agent Habits Badge](https://agent-habits.github.io//assets/badges/practices-agent-habits.svg)
+![Agent Habits Badge](https://agent-habits.github.io/assets/badges/practices-agent-habits.svg)
 
 reference: [Agent Habits Badge](https://agent-habits.github.io/badge/)
 
 ## Closing note
 
-The value of this exercise is not the score.
-
-The value is making implicit assumptions explicit.
+The value of this exercise is not the score. The value is making implicit assumptions explicit.

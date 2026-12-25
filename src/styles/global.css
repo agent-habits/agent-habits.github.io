@@ -434,10 +434,111 @@ figcaption b,
   border: 0;
 }
 
+/* ---------- Skip Link ---------- */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.65rem 1.1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  border: 1px solid var(--ink);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  color: var(--paper);
+}
+
+/* ---------- Editorial Form Controls ---------- */
+input[type="text"],
+input[type="url"],
+input[type="email"],
+textarea,
+select {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  transition: border-color 0.12s ease;
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus,
+input[type="email"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition: none !important;
     animation: none !important;
   }
   html { scroll-behavior: auto; }
+}
+
+/* ---------- Print Styles (Specification Output) ---------- */
+@media print {
+  .site-header,
+  .site-footer,
+  .manual-sidebar,
+  .toc-sidebar,
+  .mobile-toc,
+  .manual-pagination,
+  .breadcrumbs,
+  .skip-link,
+  .btn,
+  .copy-btn,
+  .action-bar {
+    display: none !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .manual-container,
+  .manual-main,
+  .manual-article {
+    display: block !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .article-body.is-numbered h2::before {
+    position: static !important;
+    display: inline-block !important;
+    margin-right: 0.5rem !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: underline !important;
+  }
+
+  h1, h2, h3, table, pre, .callout {
+    break-inside: avoid;
+  }
 }

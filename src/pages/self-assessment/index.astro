@@ -1,0 +1,523 @@
+---
+// src/pages/self-assessment/index.astro — interactive 7-Habit Scorecard core + agent protocol
+import ManualLayout from '../../layouts/ManualLayout.astro';
+import { HABITS } from '../../data/habits';
+
+const headings = [
+  { depth: 2, slug: 'interactive-form', text: 'Interactive 7-Habit Form' },
+  { depth: 2, slug: 'markdown-output', text: 'Generated Markdown Record' },
+  { depth: 2, slug: 'agent-protocol', text: 'Agent-Readable Evaluation Protocol' },
+];
+
+const agentPrompt = 'Read https://agent-habits.github.io/agent-self-assessment.md and evaluate this repository read-only against all Seven Habits. Cite exact file paths, separate repo-verifiable evidence from external operational gaps, and output the completed Markdown self-assessment.';
+---
+
+<ManualLayout
+  title="Agent Habits Self-Assessment"
+  description="The 7-Habit core of the Agentic Scorecard as an interactive self-fillable form and agent-readable Markdown protocol."
+  headings={headings}
+  prevPage={{ label: 'Ecosystem & Tools', href: '/ecosystem/' }}
+  nextPage={{ label: 'Project Badge', href: '/badge/' }}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Ecosystem', href: '/ecosystem/' },
+    { label: 'Self-Assessment' },
+  ]}
+>
+  <div class="page-header">
+    <span class="pill pill-gold">Core 7-Habit Scorecard</span>
+    <h1>Agent Habits Self-Assessment</h1>
+    <p class="lead-text">
+      This is the <strong>7-Habit core of the Agentic Scorecard</strong> distilled into a zero-install, self-fillable worksheet for engineering teams—paired with a read-only Markdown protocol that AI coding agents can run against any repository.
+    </p>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">Reflection First, Automation When Ready</div>
+    <p>
+      Nothing entered below leaves your browser. This exercise makes implicit assumptions about authority, constraints, deferral, and accountability explicit. For deterministic automated scoring across all <strong>20 disciplines / 151 criteria</strong>, run <code>python scorecard.py --target . --disciplines agent-habits</code> via <a href="/ecosystem/#agentic-scorecard">Agentic Scorecard</a>.
+    </p>
+  </div>
+
+  <section id="interactive-form" class="sa-section">
+    <h2>Interactive 7-Habit Form</h2>
+    <p>
+      Complete whichever fields are relevant to your design review, RFC, or post-incident reflection. The Markdown record below updates live.
+    </p>
+
+    <form id="self-assessment-form" class="sa-form" autocomplete="off">
+      <fieldset class="sa-fieldset">
+        <legend>Project Metadata</legend>
+        <div class="meta-grid">
+          <div class="field-group">
+            <label for="sa-project-name">Project Name</label>
+            <input type="text" id="sa-project-name" placeholder="e.g. Support Triage Copilot" />
+          </div>
+          <div class="field-group">
+            <label for="sa-domain">Domain</label>
+            <input type="text" id="sa-domain" placeholder="e.g. Customer Operations / DevTools" />
+          </div>
+          <div class="field-group">
+            <label for="sa-repo-url">Repository or Docs URL</label>
+            <input type="url" id="sa-repo-url" placeholder="https://github.com/org/repo" />
+          </div>
+          <div class="field-group">
+            <label for="sa-primary-use">Primary Use of Agents</label>
+            <input type="text" id="sa-primary-use" placeholder="e.g. Drafting PR reviews, routing tickets" />
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="habits-form-list">
+        {HABITS.map((habit) => (
+          <fieldset class="habit-fieldset" id={habit.id} data-habit-num={habit.num}>
+            <div class="habit-legend-row">
+              <legend class="habit-legend">
+                <span class="habit-roman">{habit.roman}</span>
+                <span>{habit.title}</span>
+              </legend>
+              <a href={habit.href} class="habit-ref-link">Read definition →</a>
+            </div>
+
+            <p class="habit-def-note">{habit.definition}</p>
+
+            <ul class="habit-prompts">
+              {habit.diagnosticQuestions.map((q) => (
+                <li>{q}</li>
+              ))}
+            </ul>
+
+            <div class="habit-inputs">
+              <div class="field-group posture-group">
+                <label for={`posture-${habit.num}`}>Current Posture</label>
+                <select id={`posture-${habit.num}`} data-habit-posture={habit.num}>
+                  <option value="Not Yet Addressed">Not Yet Addressed</option>
+                  <option value="Partial / Informal">Partial / Informal</option>
+                  <option value="Explicit & Enforced">Explicit &amp; Enforced</option>
+                  <option value="Not Applicable">Not Applicable</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for={`notes-${habit.num}`}>Notes &amp; Evidence (file paths, workflows, known gaps)</label>
+                <textarea
+                  id={`notes-${habit.num}`}
+                  data-habit-notes={habit.num}
+                  rows="3"
+                  placeholder="Cite specific configurations, approval gates, tests, logs, or open risks…"
+                ></textarea>
+              </div>
+            </div>
+          </fieldset>
+        ))}
+      </div>
+
+      <fieldset class="sa-fieldset summary-fieldset">
+        <legend>Overall Summary</legend>
+        <div class="summary-fields">
+          <div class="field-group">
+            <label for="sa-emphasized">Habits currently emphasized</label>
+            <input type="text" id="sa-emphasized" placeholder="e.g. Habits I, III, and IV" />
+          </div>
+          <div class="field-group">
+            <label for="sa-gaps">Known gaps or risks</label>
+            <textarea id="sa-gaps" rows="2" placeholder="List unverified assumptions or operational blind spots…"></textarea>
+          </div>
+          <div class="field-group">
+            <label for="sa-improvements">Planned improvements</label>
+            <textarea id="sa-improvements" rows="2" placeholder="Concrete next steps for the next review cycle…"></textarea>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+  </section>
+
+  <section id="markdown-output" class="sa-section">
+    <h2>Generated Markdown Record</h2>
+    <p>
+      Commit this record into your repository (for example, under <code>docs/agent-habits-assessment.md</code>) or attach it to an architecture RFC.
+    </p>
+
+    <div class="action-bar">
+      <button type="button" id="sa-copy-btn" class="btn btn-primary">Copy Markdown</button>
+      <button type="button" id="sa-download-btn" class="btn btn-secondary">Download .md</button>
+      <button type="button" id="sa-print-btn" class="btn btn-secondary">Print / Save PDF</button>
+      <button type="button" id="sa-reset-btn" class="btn btn-secondary">Reset</button>
+    </div>
+
+    <pre class="output-pre"><code id="assessment-output"></code></pre>
+  </section>
+
+  <section id="agent-protocol" class="sa-section">
+    <h2>Agent-Readable Evaluation Protocol</h2>
+    <p>
+      To ask a coding agent (Cursor, Claude Code, Codex, GitHub Copilot, or Antigravity) to perform a read-only Habit I–VII review of a repository, provide the standalone protocol document:
+    </p>
+
+    <div class="protocol-links">
+      <a href="/agent-self-assessment.md" class="btn btn-primary">Open agent-self-assessment.md</a>
+      <a href="/agent-self-assessment.md" download="agent-self-assessment.md" class="btn btn-secondary">Download Protocol (.md)</a>
+      <a href="https://github.com/agent-habits/agent-habits.github.io/blob/main/tools/self-assessment.md" target="_blank" rel="noopener" class="btn btn-secondary">Blank GitHub Template ↗</a>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-header">
+        <span class="prompt-label">Copyable Agent Instruction</span>
+        <button type="button" id="copy-agent-prompt-btn" class="copy-inline-btn">Copy</button>
+      </div>
+      <pre><code>{agentPrompt}</code></pre>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Evidence Discipline</div>
+      <p>
+        The agent protocol enforces strict <strong>read-only inspection</strong>, requires exact file-path citations for every finding, and separates verifiable <code>internal-repo</code> guardrails from <code>external-operational</code> runtime claims (such as live incident ownership or on-call adherence) that cannot be proven from repository files alone.
+      </p>
+    </div>
+  </section>
+</ManualLayout>
+
+<style>
+  .sa-section {
+    margin-bottom: 3.25rem;
+  }
+
+  .sa-form {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .sa-fieldset,
+  .habit-fieldset {
+    border: 0;
+    border-top: 2px solid var(--rule-strong);
+    padding: 1.25rem 0 0;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .sa-fieldset legend {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--seal);
+    padding-right: 0.75rem;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.25rem;
+    margin-top: 0.75rem;
+  }
+
+  .summary-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .field-group label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+  }
+
+  .habits-form-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .habit-fieldset {
+    border-top: 1px solid var(--rule-strong);
+    padding-top: 1.25rem;
+  }
+
+  .habit-legend-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.4rem;
+  }
+
+  .habit-legend {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 0;
+  }
+
+  .habit-roman {
+    color: var(--seal);
+    font-weight: 500;
+  }
+
+  .habit-ref-link {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .habit-def-note {
+    font-style: italic;
+    font-size: 0.98rem !important;
+    color: var(--ink-2);
+    margin-bottom: 0.6rem;
+  }
+
+  .habit-prompts {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    font-family: var(--font-sans) !important;
+    font-size: 0.85rem !important;
+    line-height: 1.5 !important;
+    color: var(--ink-3);
+  }
+
+  .habit-prompts li {
+    margin-bottom: 0.25rem;
+  }
+
+  .habit-inputs {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1.25rem 0 1rem;
+  }
+
+  .output-pre {
+    max-height: 28rem;
+    overflow: auto;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .protocol-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1.25rem 0 1.5rem;
+  }
+
+  .prompt-box {
+    border-top: 2px solid var(--rule-strong);
+    margin-bottom: 1.5rem;
+    padding-top: 0.75rem;
+  }
+
+  .prompt-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  .prompt-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+  }
+
+  .copy-inline-btn {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .copy-inline-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .prompt-box pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 720px) {
+    .meta-grid,
+    .habit-inputs {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline define:vars={{ habitsData: HABITS, agentPromptText: agentPrompt }}>
+  const outputEl = document.getElementById('assessment-output');
+  const formEl = document.getElementById('self-assessment-form');
+  const copyBtn = document.getElementById('sa-copy-btn');
+  const downloadBtn = document.getElementById('sa-download-btn');
+  const printBtn = document.getElementById('sa-print-btn');
+  const resetBtn = document.getElementById('sa-reset-btn');
+  const copyPromptBtn = document.getElementById('copy-agent-prompt-btn');
+
+  function getVal(id) {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  function buildMarkdown() {
+    const date = new Date().toISOString().slice(0, 10);
+    const project = getVal('sa-project-name') || '_Unspecified_';
+    const domain = getVal('sa-domain') || '_Unspecified_';
+    const repo = getVal('sa-repo-url') || '_Unspecified_';
+    const primaryUse = getVal('sa-primary-use') || '_Unspecified_';
+
+    const lines = [
+      '# Agent Habits Self-Assessment',
+      '',
+      `> Date: ${date} · Standard: https://agent-habits.github.io/`,
+      '',
+      '## Project Information',
+      '',
+      `- **Project name:** ${project}`,
+      `- **Domain:** ${domain}`,
+      `- **Repository or docs:** ${repo}`,
+      `- **Primary use of agents:** ${primaryUse}`,
+      '',
+      '## Habit Posture Summary',
+      '',
+      '| # | Habit | Posture |',
+      '| :-: | :--- | :--- |',
+    ];
+
+    for (const h of habitsData) {
+      const postureEl = document.querySelector(`[data-habit-posture="${h.num}"]`);
+      const posture = postureEl ? postureEl.value : 'Not Yet Addressed';
+      lines.push(`| ${h.roman} | [${h.title}](https://agent-habits.github.io${h.href}) | ${posture} |`);
+    }
+
+    lines.push('', '## Habit-by-Habit Reflection');
+
+    for (const h of habitsData) {
+      const postureEl = document.querySelector(`[data-habit-posture="${h.num}"]`);
+      const notesEl = document.querySelector(`[data-habit-notes="${h.num}"]`);
+      const posture = postureEl ? postureEl.value : 'Not Yet Addressed';
+      const notes = notesEl && notesEl.value.trim() ? notesEl.value.trim() : '_No notes recorded yet._';
+
+      lines.push(
+        '',
+        `### Habit ${h.roman}: ${h.title}`,
+        '',
+        `- **Posture:** ${posture}`,
+        `- **Reference:** https://agent-habits.github.io${h.href}`,
+        '',
+        notes
+      );
+    }
+
+    const emphasized = getVal('sa-emphasized') || '_Unspecified_';
+    const gaps = getVal('sa-gaps') || '_None recorded yet._';
+    const improvements = getVal('sa-improvements') || '_None recorded yet._';
+
+    lines.push(
+      '',
+      '## Summary',
+      '',
+      `- **Habits currently emphasized:** ${emphasized}`,
+      `- **Known gaps or risks:** ${gaps}`,
+      `- **Planned improvements:** ${improvements}`,
+      '',
+      '---',
+      '',
+      '_Self-attested reflection using the [Agent Habits Self-Assessment](https://agent-habits.github.io/self-assessment/) (7-Habit core of [Agentic Scorecard](https://github.com/agent-habits/agentic-scorecard))._'
+    );
+
+    return lines.join('\n');
+  }
+
+  function render() {
+    if (outputEl) {
+      outputEl.textContent = buildMarkdown();
+    }
+  }
+
+  if (formEl) {
+    formEl.addEventListener('input', render);
+    formEl.addEventListener('change', render);
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(buildMarkdown()).then(() => {
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => { copyBtn.textContent = 'Copy Markdown'; }, 2000);
+      });
+    });
+  }
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      const blob = new Blob([buildMarkdown() + '\n'], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'agent-habits-self-assessment.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  if (printBtn) {
+    printBtn.addEventListener('click', () => window.print());
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (formEl) formEl.reset();
+      render();
+    });
+  }
+
+  if (copyPromptBtn) {
+    copyPromptBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(agentPromptText).then(() => {
+        copyPromptBtn.textContent = 'Copied';
+        setTimeout(() => { copyPromptBtn.textContent = 'Copy'; }, 2000);
+      });
+    });
+  }
+
+  render();
+</script>

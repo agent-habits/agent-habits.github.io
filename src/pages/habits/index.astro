@@ -1,75 +1,15 @@
 ---
 // src/pages/habits/index.astro
 import ManualLayout from '../../layouts/ManualLayout.astro';
-
-const habitsList = [
-  {
-    num: '1',
-    numPill: 'I',
-    title: 'Clearly Bounded Role',
-    href: '/habits/habit-1/',
-    def: 'Effective agents serve a narrowly defined function within a larger system.',
-    desc: 'They are designed to reduce ambiguity in a specific domain, not to own outcomes end to end. A bounded role limits blast radius, clarifies expectations, and makes failures observable rather than mysterious.',
-  },
-  {
-    num: '2',
-    numPill: 'II',
-    title: 'Embedded in Workflows',
-    href: '/habits/habit-2/',
-    def: 'Agents create the most value when they operate inside existing workflows rather than above or outside them.',
-    desc: 'They translate unstructured input into structured signals that downstream systems, automation, or humans can act on. They do not replace pipelines, policies, or execution engines.',
-  },
-  {
-    num: '3',
-    numPill: 'III',
-    title: 'Explicit Constraints',
-    href: '/habits/habit-3/',
-    def: 'Effective agents operate under clearly defined permissions, limitations, and escalation paths.',
-    desc: 'Constraints are part of the interface. They define what the agent may do directly, what requires approval, and what is explicitly forbidden. Without constraints, autonomy becomes ambiguity.',
-  },
-  {
-    num: '4',
-    numPill: 'IV',
-    title: 'Defers Irreversibility',
-    href: '/habits/habit-4/',
-    def: 'Agents can propose, recommend, summarize, and explain.',
-    desc: 'They defer irreversible actions to humans or policy-controlled systems, especially when uncertainty is high or impact is large. Deferral is treated as a design feature, not a weakness.',
-  },
-  {
-    num: '5',
-    numPill: 'V',
-    title: 'Optimizes for System Outcomes',
-    href: '/habits/habit-5/',
-    def: 'Effective agents are evaluated on system-level impact, not local intelligence.',
-    desc: 'Success is measured in reduced cognitive load, improved handoffs, faster resolution, and increased reliability. Clever behavior that degrades the system is not progress.',
-  },
-  {
-    num: '6',
-    numPill: 'VI',
-    title: 'Progress Through Structure',
-    href: '/habits/habit-6/',
-    def: 'As agentic systems mature, structure increases rather than decreases.',
-    desc: 'Interfaces narrow, permissions tighten, playbooks become explicit, and responsibilities become clearer. Progress looks like predictability, not freedom.',
-  },
-  {
-    num: '7',
-    numPill: 'VII',
-    title: 'Visible Accountability',
-    href: '/habits/habit-7/',
-    def: 'Well-designed agentic systems make ownership clearer, not fuzzier.',
-    desc: 'For meaningful actions, it should be possible to understand why a decision was made, what information was used, and who ultimately owned the outcome. When accountability decreases, the system is regressing.',
-  },
-];
+import { HABITS } from '../../data/habits';
 
 const headings = [
   { depth: 2, slug: 'the-seven-habits', text: 'The Seven Habits' },
-  { depth: 2, slug: 'habit-1', text: 'I. Clearly Bounded Role' },
-  { depth: 2, slug: 'habit-2', text: 'II. Embedded in Workflows' },
-  { depth: 2, slug: 'habit-3', text: 'III. Explicit Constraints' },
-  { depth: 2, slug: 'habit-4', text: 'IV. Defers Irreversibility' },
-  { depth: 2, slug: 'habit-5', text: 'V. Optimizes for System Outcomes' },
-  { depth: 2, slug: 'habit-6', text: 'VI. Progress Through Structure' },
-  { depth: 2, slug: 'habit-7', text: 'VII. Visible Accountability' },
+  ...HABITS.map((habit) => ({
+    depth: 2,
+    slug: habit.id,
+    text: `${habit.roman}. ${habit.title}`,
+  })),
   { depth: 2, slug: 'conclusion', text: 'Conclusion' },
 ];
 ---
@@ -80,7 +20,7 @@ const headings = [
   headings={headings}
   numbered={false}
   prevPage={{ label: 'Framework Overview', href: '/' }}
-  nextPage={{ label: 'Habit 1: Bounded Role', href: '/habits/habit-1/' }}
+  nextPage={{ label: 'Habit I: Clearly Bounded Role', href: '/habits/habit-1/' }}
   breadcrumbs={[
     { label: 'Home', href: '/' },
     { label: 'The Seven Habits' },
@@ -125,19 +65,19 @@ const headings = [
   </aside>
 
   <section id="the-seven-habits" class="habits-detail-section">
-    {habitsList.map((habit) => (
-      <div class="habit-summary-card" id={`habit-${habit.num}`}>
+    {HABITS.map((habit) => (
+      <div class="habit-summary-card" id={habit.id}>
         <div class="card-top">
-          <span class="habit-num-tag">{habit.numPill}</span>
+          <span class="habit-num-tag">{habit.roman}</span>
           <h2 class="habit-heading">{habit.title}</h2>
         </div>
 
-        <p class="habit-definition">{habit.def}</p>
-        <p class="habit-description">{habit.desc}</p>
+        <p class="habit-definition">{habit.definition}</p>
+        <p class="habit-description">{habit.summary}</p>
 
         <div class="card-action">
           <a href={habit.href} class="btn-link">
-            Read Habit {habit.numPill} in full →
+            Read Habit {habit.roman} in full →
           </a>
         </div>
       </div>

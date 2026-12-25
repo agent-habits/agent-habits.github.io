@@ -1,50 +1,8 @@
 ---
 // Sidebar.astro — the register.
-const currentPath = Astro.url.pathname;
+import { SIDEBAR_SECTIONS as sections } from '../data/navigation';
 
-const sections = [
-  {
-    title: 'Foundations',
-    items: [
-      { label: 'Framework Overview', href: '/' },
-      { label: 'All Seven Habits', href: '/habits/' },
-      { label: 'Applying in Practice', href: '/habits/habits-in-practice/' },
-    ],
-  },
-  {
-    title: 'The Seven Habits',
-    items: [
-      { number: 'I', label: 'Clearly Bounded Role', href: '/habits/habit-1/' },
-      { number: 'II', label: 'Embedded in Workflows', href: '/habits/habit-2/' },
-      { number: 'III', label: 'Explicit Constraints', href: '/habits/habit-3/' },
-      { number: 'IV', label: 'Defers Irreversibility', href: '/habits/habit-4/' },
-      { number: 'V', label: 'Optimizes for Outcomes', href: '/habits/habit-5/' },
-      { number: 'VI', label: 'Progress Through Structure', href: '/habits/habit-6/' },
-      { number: 'VII', label: 'Visible Accountability', href: '/habits/habit-7/' },
-    ],
-  },
-  {
-    title: 'Visual Architecture',
-    items: [
-      { label: 'Interactive Factory Tour', href: '/architecture/' },
-    ],
-  },
-  {
-    title: 'Governance Primitives',
-    items: [
-      { label: 'Governance Philosophy', href: '/governance/' },
-    ],
-  },
-  {
-    title: 'Adoption & Ecosystem',
-    items: [
-      { label: 'Project Badge & Snippet', href: '/badge/' },
-      { label: 'Badge Usage Guidelines', href: '/badge/usage/' },
-      { label: 'Curated Resources', href: '/resources/' },
-      { label: 'Self-Assessment Tool ↗', href: 'https://github.com/agent-habits/agent-habits.github.io/blob/main/tools/self-assessment.md', external: true },
-    ],
-  },
-];
+const currentPath = Astro.url.pathname;
 ---
 
 <aside id="manual-sidebar" class="manual-sidebar" aria-label="Documentation sidebar">

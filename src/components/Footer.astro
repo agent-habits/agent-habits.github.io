@@ -1,6 +1,7 @@
 ---
 // Footer.astro — the colophon.
 import Emblem from './Emblem.astro';
+import { FOOTER_COLUMNS } from '../data/navigation';
 ---
 
 <footer class="site-footer">
@@ -17,29 +18,20 @@ import Emblem from './Emblem.astro';
       </div>
 
       <div class="footer-links-group">
-        <div class="link-col">
-          <span class="col-title">Framework</span>
-          <a href="/habits/">The 7 Habits</a>
-          <a href="/architecture/">Architecture Tour</a>
-          <a href="/governance/">Governance Model</a>
-          <a href="/habits/habits-in-practice/">In Practice</a>
-        </div>
-
-        <div class="link-col">
-          <span class="col-title">Ecosystem</span>
-          <a href="/badge/">Get the Badge</a>
-          <a href="/badge/usage/">Usage Guidelines</a>
-          <a href="/resources/">Case Studies</a>
-          <a href="https://github.com/agent-habits/agent-habits.github.io/blob/main/tools/self-assessment.md" target="_blank" rel="noopener">Self-Assessment ↗</a>
-        </div>
-
-        <div class="link-col">
-          <span class="col-title">Project</span>
-          <a href="https://github.com/agent-habits/agent-habits.github.io" target="_blank" rel="noopener">GitHub Repository</a>
-          <a href="https://github.com/agent-habits/agent-habits.github.io/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
-          <a href="https://github.com/agent-habits/agent-habits.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
-          <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose ↗</a>
-        </div>
+        {FOOTER_COLUMNS.map((col) => (
+          <div class="link-col">
+            <span class="col-title">{col.title}</span>
+            {col.items.map((item) => (
+              <a
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener' : undefined}
+              >
+                {item.label}{item.external ? ' ↗' : ''}
+              </a>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
 

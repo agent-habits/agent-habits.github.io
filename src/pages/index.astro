@@ -594,30 +594,36 @@ const badgeMarkdown = '[![Practices Effective Agent Habits](https://agent-habits
   }
 
   .code-copy-box {
-    position: relative;
+    display: flex;
+    align-items: stretch;
     min-width: 0;
     max-width: 100%;
+    border: 1px solid var(--rule);
+    border-left: 2px solid var(--ink);
+    background: var(--paper-2);
   }
 
   .code-copy-box pre {
+    flex: 1;
+    min-width: 0;
     margin: 0;
-    padding: 1rem 5.5rem 1rem 1.25rem;
+    padding: 0.9rem 1rem;
     font-size: 0.8rem;
     white-space: pre;
     overflow-x: auto;
-    max-width: 100%;
+    border: 0;
+    background: transparent;
   }
 
   .copy-btn {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
+    flex-shrink: 0;
+    align-self: stretch;
     font-family: var(--font-mono);
     font-size: 0.68rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    padding: 0.4rem 0.7rem;
-    border: 1px solid var(--ink);
+    padding: 0 1rem;
+    border-left: 1px solid var(--rule);
     background: var(--paper);
     color: var(--ink);
   }

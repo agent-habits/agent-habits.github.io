@@ -56,6 +56,17 @@
       "allowScoreDip": false
     },
     {
+      "id": "src",
+      "path": "src",
+      "maturity": "production",
+      "tags": [
+        "core-engine",
+        "ui-web"
+      ],
+      "scoreIndependently": true,
+      "allowScoreDip": false
+    },
+    {
       "id": "src-components",
       "path": "src/components",
       "maturity": "production",

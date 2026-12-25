@@ -164,3 +164,39 @@ describe('Built Site Integrity (dist/)', () => {
     }
   });
 });
+
+describe('Layout, Component & Stylesheet Contract', () => {
+  it('wires Header, Sidebar, and Footer components to single-source navigation data', () => {
+    for (const rel of [
+      'src/components/Header.astro',
+      'src/components/Sidebar.astro',
+      'src/components/Footer.astro',
+    ]) {
+      const content = readText(rel);
+      assert.ok(
+        content.includes('data/navigation'),
+        `Expected ${rel} to import navigation links from src/data/navigation.ts`
+      );
+    }
+  });
+
+  it('keeps accessibility and specification chrome in BaseLayout, ManualLayout, and MarkdownHabitLayout', () => {
+    const base = readText('src/layouts/BaseLayout.astro');
+    assert.ok(base.includes('class="skip-link"'), 'BaseLayout missing skip link');
+
+    const manual = readText('src/layouts/ManualLayout.astro');
+    assert.ok(manual.includes('id="main-content"'), 'ManualLayout missing #main-content landmark');
+    assert.ok(manual.includes('class="mobile-toc"'), 'ManualLayout missing collapsible mobile TOC');
+
+    const habit = readText('src/layouts/MarkdownHabitLayout.astro');
+    assert.ok(habit.includes('class="habit-spec-box"'), 'MarkdownHabitLayout missing habit-spec-box');
+    assert.ok(habit.includes('data/habits'), 'MarkdownHabitLayout must import from src/data/habits.ts');
+  });
+
+  it('defines core design tokens, skip-link styles, and print rules in src/styles/global.css', () => {
+    const css = readText('src/styles/global.css');
+    for (const token of ['--paper', '--ink', '--seal', '.skip-link', '@media print']) {
+      assert.ok(css.includes(token), `Missing "${token}" in src/styles/global.css`);
+    }
+  });
+});

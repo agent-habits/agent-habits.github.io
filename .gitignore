@@ -1,9 +1,10 @@
-# Jekyll/_site output (if you build locally)
-docs/_site/
-docs/.jekyll-cache/
+# Temporary files
 tmp/*
 
 # Node / Astro
 node_modules/
 dist/
 .astro/
+
+# Agentic Scorecard local output
+.repo-scoring/

@@ -41,7 +41,7 @@ const {
   <div class="manual-container">
     <Sidebar />
 
-    <main class="manual-main">
+    <main id="main-content" class="manual-main">
       <article class="manual-article">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <ol>
@@ -57,6 +57,21 @@ const {
             ))}
           </ol>
         </nav>
+
+        {headings.length > 0 && (
+          <details class="mobile-toc">
+            <summary>On this page</summary>
+            <div class="details-content">
+              <ol class={`mobile-toc-list ${numbered ? 'numbered' : ''}`}>
+                {headings.map((h) => (
+                  <li class={`depth-${h.depth}`}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </details>
+        )}
 
         <div class={`article-body ${numbered ? 'is-numbered' : ''}`}>
           <slot />
@@ -134,6 +149,69 @@ const {
   .breadcrumbs span[aria-current] { color: var(--ink); }
 
   .crumb-sep { color: var(--rule); }
+
+  /* Collapsible mobile TOC (shown when right sidebar hides) */
+  .mobile-toc {
+    display: none;
+    margin-bottom: 2rem;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .mobile-toc summary {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-2);
+    padding: 0.7rem 0;
+  }
+
+  .mobile-toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: mtoc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .mobile-toc-list li {
+    margin: 0;
+  }
+
+  .mobile-toc-list li.depth-3 {
+    padding-left: 1.4rem;
+  }
+
+  .mobile-toc-list.numbered li.depth-2 {
+    counter-increment: mtoc;
+  }
+
+  .mobile-toc-list.numbered li.depth-2 a::before {
+    content: counter(mtoc) '. ';
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--seal);
+  }
+
+  .mobile-toc-list a {
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+
+  .mobile-toc-list a:hover {
+    color: var(--seal);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1200px) {
+    .mobile-toc { display: block; }
+  }
 
   /* ---------- The record ---------- */
   .article-body {

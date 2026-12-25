@@ -571,6 +571,8 @@ const badgeMarkdown = '[![Practices Effective Agent Habits](https://agent-habits
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+    min-width: 0;
+    max-width: 100%;
     border-top: 2px solid var(--rule-strong);
     padding-top: 1.5rem;
   }
@@ -593,6 +595,8 @@ const badgeMarkdown = '[![Practices Effective Agent Habits](https://agent-habits
 
   .code-copy-box {
     position: relative;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .code-copy-box pre {
@@ -601,6 +605,7 @@ const badgeMarkdown = '[![Practices Effective Agent Habits](https://agent-habits
     font-size: 0.8rem;
     white-space: pre;
     overflow-x: auto;
+    max-width: 100%;
   }
 
   .copy-btn {
@@ -649,7 +654,15 @@ const badgeMarkdown = '[![Practices Effective Agent Habits](https://agent-habits
     .figure-cell:nth-child(n + 3) { border-top: 1px solid var(--rule); }
   }
 
+  .section-grid > * {
+    min-width: 0;
+  }
+
   @media (max-width: 640px) {
+    .badge-specimen {
+      max-width: 100%;
+      padding: 1rem;
+    }
     .title-page { padding-top: 3rem; }
     .front-section { padding: 3.5rem 0; }
     .register-row { grid-template-columns: 2.5rem minmax(0, 1fr); }

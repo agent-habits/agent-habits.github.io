@@ -174,7 +174,11 @@ const svgUrl = `https://agent-habits.github.io/assets/badges/practices-agent-hab
     letter-spacing: 0.12em;
   }
 
-  .snippet-controls { padding: 1.25rem 0; }
+  .snippet-controls {
+    padding: 1.25rem 0;
+    min-width: 0;
+    max-width: 100%;
+  }
 
   .format-tabs {
     display: flex;
@@ -207,7 +211,11 @@ const svgUrl = `https://agent-habits.github.io/assets/badges/practices-agent-hab
     background: var(--seal);
   }
 
-  .snippet-display { position: relative; }
+  .snippet-display {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+  }
 
   .snippet-display pre {
     margin: 0;
@@ -215,6 +223,7 @@ const svgUrl = `https://agent-habits.github.io/assets/badges/practices-agent-hab
     font-size: 0.8rem;
     white-space: pre;
     overflow-x: auto;
+    max-width: 100%;
   }
 
   .copy-snippet-btn {

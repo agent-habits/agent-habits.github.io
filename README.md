@@ -9,7 +9,7 @@
 
 **A canonical design lens and governance framework for production-grade agentic systems.**
 
-[Explore Live Site](https://agent-habits.github.io/) • [Visual Architecture Tour](https://agent-habits.github.io/architecture/) • [Governance Philosophy](https://agent-habits.github.io/governance/) • [Get the Badge](https://agent-habits.github.io/badge/)
+[Explore Live Site](https://agent-habits.github.io/) • [Visual Architecture Tour](https://agent-habits.github.io/architecture/) • [Governance Philosophy](https://agent-habits.github.io/governance/) • [Ecosystem & Scorecard](https://agent-habits.github.io/ecosystem/) • [Self-Assessment](https://agent-habits.github.io/self-assessment/) • [Get the Badge](https://agent-habits.github.io/badge/)
 
 </div>
 
@@ -63,7 +63,7 @@ This belief prioritizes system outcomes over novelty, autonomy, or raw model cap
 ### What This Is Not
 * **Not an SDK or framework:** No code dependencies or proprietary runtimes
 * **Not a step-by-step tutorial:** Habits are structural properties, not sequential stages
-* **Not a maturity scorecard:** We do not score or endorse vendors
+* **Not a vendor ranking:** The habits define structural properties, not vendor endorsements. Teams seeking automated repository scoring can use the companion [Agentic Scorecard](https://github.com/agent-habits/agentic-scorecard) (`20` disciplines / `151` criteria across 4 progressive tiers).
 * **Not an autonomy guarantee:** More raw model intelligence does not compensate for missing boundaries
 
 ---
@@ -113,7 +113,7 @@ This project is open source and intentionally curated. Contributions are welcome
 * Failure analyses and postmortems grounded in real systems
 * Design patterns or tools that support existing habits
 * Additions to the [Resources directory](https://agent-habits.github.io/resources/)
-* Self-evaluation submissions using the [Self-Assessment Template](tools/self-assessment.md)
+* Self-evaluation submissions using the [Interactive Self-Assessment](https://agent-habits.github.io/self-assessment/), [Self-Assessment Template](tools/self-assessment.md), or [Agent-Readable Protocol](tools/agent-self-assessment.md)
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 

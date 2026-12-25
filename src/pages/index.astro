@@ -1,58 +1,7 @@
 ---
 // index.astro — the frontispiece.
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const habits = [
-  {
-    num: 'I',
-    title: 'Clearly Bounded Role',
-    category: 'Blast Radius & Scope',
-    blurb: 'Narrow, well-scoped responsibilities that limit blast radius and set clear expectations.',
-    href: '/habits/habit-1/',
-  },
-  {
-    num: 'II',
-    title: 'Embedded in Workflows',
-    category: 'System Integration',
-    blurb: 'Agents work inside existing processes, producing structured signals humans and systems can act on.',
-    href: '/habits/habit-2/',
-  },
-  {
-    num: 'III',
-    title: 'Explicit Constraints',
-    category: 'Interface Guardrails',
-    blurb: 'Permissions, limits, and escalation paths are part of the interface, not an afterthought.',
-    href: '/habits/habit-3/',
-  },
-  {
-    num: 'IV',
-    title: 'Defers Irreversibility',
-    category: 'Human-in-the-Loop',
-    blurb: 'Agents recommend and explain; irreversible actions require human or policy-controlled approval.',
-    href: '/habits/habit-4/',
-  },
-  {
-    num: 'V',
-    title: 'Optimizes for System Outcomes',
-    category: 'Reliability & Metrics',
-    blurb: 'Success is measured by reliability, reduced cognitive load, and improved handoffs.',
-    href: '/habits/habit-5/',
-  },
-  {
-    num: 'VI',
-    title: 'Progress Through Structure',
-    category: 'Playbooks & Scaffolding',
-    blurb: 'Maturity tightens interfaces and playbooks; structure enables safer capability.',
-    href: '/habits/habit-6/',
-  },
-  {
-    num: 'VII',
-    title: 'Visible Accountability',
-    category: 'Auditability & Provenance',
-    blurb: 'Every meaningful action should show who owned it, why it happened, and what data informed it.',
-    href: '/habits/habit-7/',
-  },
-];
+import { HABITS } from '../data/habits';
 
 const badgeMarkdown = '[![Practices Effective Agent Habits](https://agent-habits.github.io/assets/badges/practices-agent-habits.svg)](https://agent-habits.github.io/)';
 ---
@@ -61,7 +10,7 @@ const badgeMarkdown = '[![Practices Effective Agent Habits](https://agent-habits
   title="The 7 Habits of Effective Agentic Systems"
   description="A canonical design lens and governance framework for production-grade agentic systems."
 >
-  <main class="front">
+  <main id="main-content" class="front">
     <!-- Title page -->
     <section class="title-page">
       <div class="container title-grid">
@@ -82,10 +31,14 @@ const badgeMarkdown = '[![Practices Effective Agent Habits](https://agent-habits
           </p>
 
           <div class="title-actions">
-            <a href="#habits" class="btn btn-primary">Explore the Habits <span aria-hidden="true">↓</span></a>
-            <a href="/architecture/" class="btn btn-secondary">Interactive Factory Tour</a>
-            <a href="/badge/" class="btn btn-secondary">Adopt the Badge</a>
+            <a href="#habits" class="btn btn-primary">Read the Seven Habits <span aria-hidden="true">↓</span></a>
+            <a href="/architecture/" class="btn btn-secondary">Interactive Architecture Tour</a>
           </div>
+          <p class="title-inline-links">
+            <a href="/self-assessment/">Run the 7-Habit Self-Assessment →</a>
+            <span aria-hidden="true">·</span>
+            <a href="/ecosystem/">Explore the Ecosystem</a>
+          </p>
         </div>
       </div>
 
@@ -94,15 +47,15 @@ const badgeMarkdown = '[![Practices Effective Agent Habits](https://agent-habits
         <dl class="figures">
           <div class="figure-cell">
             <dt>Canonical Habits</dt>
-            <dd>7</dd>
+            <dd>VII</dd>
           </div>
           <div class="figure-cell">
-            <dt>Magic Autonomy</dt>
-            <dd>Zero</dd>
+            <dt>Governance Primitives</dt>
+            <dd>4</dd>
           </div>
           <div class="figure-cell">
-            <dt>Governance-Driven</dt>
-            <dd>100%</dd>
+            <dt>Companion Engine</dt>
+            <dd>Scorecard</dd>
           </div>
           <div class="figure-cell">
             <dt>Open Standard</dt>
@@ -125,10 +78,10 @@ const badgeMarkdown = '[![Practices Effective Agent Habits](https://agent-habits
         </header>
 
         <ol class="register">
-          {habits.map((habit) => (
+          {HABITS.map((habit) => (
             <li>
               <a href={habit.href} class="register-row">
-                <span class="reg-num">{habit.num}</span>
+                <span class="reg-num">{habit.roman}</span>
                 <span class="reg-body">
                   <span class="reg-title">{habit.title}</span>
                   <span class="reg-blurb">{habit.blurb}</span>
@@ -207,7 +160,7 @@ const badgeMarkdown = '[![Practices Effective Agent Habits](https://agent-habits
               <ul>
                 <li><strong>Not a Framework/SDK.</strong> No code dependencies or proprietary runtimes.</li>
                 <li><strong>Not a Step-by-Step Tutorial.</strong> Habits are structural properties, not sequential stages.</li>
-                <li><strong>Not a Maturity Scorecard.</strong> We do not score or rank vendor tools.</li>
+                <li><strong>Not a Vendor Ranking.</strong> The habits define structural properties, not vendor endorsements; teams seeking automated repo scoring can use the companion <a href="/ecosystem/#agentic-scorecard">Agentic Scorecard</a>.</li>
                 <li><strong>Not an Autonomy Guarantee.</strong> More model capability does not substitute for good boundaries.</li>
               </ul>
             </div>
@@ -216,11 +169,58 @@ const badgeMarkdown = '[![Practices Effective Agent Habits](https://agent-habits
       </div>
     </section>
 
+    <!-- Governance & Operational Verification -->
+    <section class="front-section">
+      <div class="container section-grid">
+        <header class="section-head">
+          <span class="section-mark">§ 4</span>
+          <span class="kicker">From Principle to Practice</span>
+          <h2>Governance &amp; Operational Verification</h2>
+          <p>
+            Turn the Seven Habits into inspectable boundaries, structured design reviews, and repeatable repository checks.
+          </p>
+        </header>
+
+        <ol class="register">
+          <li>
+            <a href="/governance/" class="register-row verify-row">
+              <span class="reg-num">01</span>
+              <span class="reg-body">
+                <span class="reg-title">Governance Philosophy</span>
+                <span class="reg-blurb">Authority, prohibition, deferral, and accountability treated as first-class interface primitives.</span>
+              </span>
+              <span class="reg-cat">Specification</span>
+            </a>
+          </li>
+          <li>
+            <a href="/self-assessment/" class="register-row verify-row">
+              <span class="reg-num">02</span>
+              <span class="reg-body">
+                <span class="reg-title">7-Habit Self-Assessment &amp; Agent Protocol</span>
+                <span class="reg-blurb">The 7-Habit core of the Scorecard as a self-fillable form and read-only Markdown guide for coding agents.</span>
+              </span>
+              <span class="reg-cat">Zero-Install</span>
+            </a>
+          </li>
+          <li>
+            <a href="/ecosystem/" class="register-row verify-row">
+              <span class="reg-num">03</span>
+              <span class="reg-body">
+                <span class="reg-title">Agentic Scorecard &amp; Ecosystem</span>
+                <span class="reg-blurb">Zero-dependency repository scoring across 20 disciplines / 151 criteria, CI gates, and forthcoming Agent Guardrails.</span>
+              </span>
+              <span class="reg-cat">Tooling</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- Badge -->
     <section class="front-section last">
       <div class="container section-grid">
         <header class="section-head">
-          <span class="section-mark">§ 4</span>
+          <span class="section-mark">§ 5</span>
           <span class="kicker">Signal Your Design Intent</span>
           <h2>Adopt the Agent Habits Badge</h2>
           <p>
@@ -307,6 +307,26 @@ const badgeMarkdown = '[![Practices Effective Agent Habits](https://agent-habits
     display: flex;
     gap: 0.75rem;
     flex-wrap: wrap;
+  }
+
+  .title-inline-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1.15rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+  }
+
+  .title-inline-links a {
+    color: var(--ink-2);
+  }
+
+  .title-inline-links a:hover {
+    color: var(--seal);
   }
 
   /* Figures colophon */

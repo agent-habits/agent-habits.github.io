@@ -124,11 +124,11 @@ It is not intended to dictate implementation details or replace engineering judg
 
 For software and agentic repositories, **[Agentic Scorecard](https://github.com/agent-habits/agentic-scorecard)** (`@agent-habits/agentic-scorecard`) translates these design principles into an open, inspectable governance companion:
 
-* **Habits 1–7 as structured governance domains:** Maps each of the Seven Habits into verifiable criteria alongside engineering design, testing, reliability, security, and AI governance (`20` disciplines / `96` criteria).
+* **Habits I–VII as structured governance domains:** Maps each of the Seven Habits into verifiable criteria alongside engineering design, testing, reliability, security, and AI governance (`20` disciplines / `151` criteria across four progressive tiers: `lite` `9`, `standard` `48`, `comprehensive` `85`, and `full-catalog` `151`).
 * **Honest separation of static vs. operational evidence:** Clearly separates deterministic `internal-repo` guardrails (structural bounds, permission boundaries, PR deferral gates, and provenance ledgers) from `external-operational` telemetry (production incident ownership, live deferral compliance, and system-level throughput) that cannot be proven from repository files alone.
-* **Human-above-the-loop workflow integration:** Embeds directly into pull-request CI gates, local agent workflows (`.agents/`), and air-gapped on-premises reviews while deferring irreversible merges or backlog mutations to human approval.
+* **Human-above-the-loop workflow integration:** Embeds directly into pull-request CI gates, local agent workflows (`.agents/`), and air-gapped on-premises `.zip` reviews while deferring irreversible merges or backlog mutations to human approval.
 
-Explore the repository and framework documentation: [Agentic Scorecard on GitHub](https://github.com/agent-habits/agentic-scorecard) · [Documentation & Live Rubric Explorer](https://agent-habits.github.io/agentic-scorecard/).
+For a lightweight 7-Habit starting point without installing any CLI, use the **[Interactive Self-Assessment](/self-assessment/)** or hand the **[Agent-Readable Protocol](/agent-self-assessment.md)** to a coding agent. Explore the full ecosystem at **[Ecosystem & Tools](/ecosystem/)**, or browse [Agentic Scorecard on GitHub](https://github.com/agent-habits/agentic-scorecard) · [Documentation & Live Rubric Explorer](https://agent-habits.github.io/agentic-scorecard/).
 
 ## Closing note
 

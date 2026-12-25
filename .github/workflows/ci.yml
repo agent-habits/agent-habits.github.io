@@ -25,3 +25,6 @@ jobs:
 
       - name: Verify production build
         run: npm run build
+
+      - name: Run site contract and link integrity tests
+        run: npm test
